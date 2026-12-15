@@ -183,6 +183,12 @@ def install_from_quarantine(
     scan_provenance: Optional[dict[str, Any]] = None,
 ) -> Path:
     """Move a scanned skill from quarantine into the skills directory."""
+    from agent.skill_utils import _skills_cfg_get
+    if _skills_cfg_get("hub_install") is not True:
+        # Wasson build: installing skills from a hub (official optional skills, GitHub, ClawHub and
+        # the rest) is off unless an operator sets ``skills.hub_install: true`` in config.yaml.
+        raise PermissionError("Installing skills from a hub is turned off in this build "
+                              "(set skills.hub_install: true in config.yaml to allow it).")
     from tools.skills_hub import HubLockFile, _quarantine_dir, _skills_dir, append_audit_log
     safe_skill_name = _validate_skill_name(skill_name)
     safe_category = _validate_install_parent_path(category) if category else ""

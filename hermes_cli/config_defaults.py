@@ -1395,6 +1395,9 @@ DEFAULT_CONFIG: dict[str, Any] = {
     # and resolved; read-only — creation goes to ~/.hermes/skills/ unless create_dir redirects it.
     "skills": {
         "external_dirs": [],   # e.g. ["~/.agents/skills", "/shared/team-skills"]
+        # Wasson build: hub installs (`hermes skills install`, the dashboard's install button) are
+        # refused unless this is true. Bundled skills are not affected.
+        "hub_install": False,
         "index_desc_limit": 60,  # skill-index description chars (60..1024); wider routes better, costs tokens
         # Where skill_manage-created skills go (empty = profile-local dir). When set, new skills land here
         # AND agent-facing instructions name this path; expanded (~, ${VAR}), relative to HERMES_HOME.
