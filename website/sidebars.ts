@@ -165,18 +165,6 @@ const sidebars: SidebarsConfig = {
               items: [
                 {
                   type: 'category',
-                  label: 'apple',
-                  key: 'skills-bundled-apple',
-                  collapsed: true,
-                  items: [
-                    'user-guide/skills/bundled/apple/apple-apple-notes',
-                    'user-guide/skills/bundled/apple/apple-apple-reminders',
-                    'user-guide/skills/bundled/apple/apple-findmy',
-                    'user-guide/skills/bundled/apple/apple-imessage',
-                  ],
-                },
-                {
-                  type: 'category',
                   label: 'autonomous-ai-agents',
                   key: 'skills-bundled-autonomous-ai-agents',
                   collapsed: true,
@@ -194,14 +182,7 @@ const sidebars: SidebarsConfig = {
                   collapsed: true,
                   items: [
                     'user-guide/skills/bundled/creative/creative-architecture-diagram',
-                    'user-guide/skills/bundled/creative/creative-ascii-video',
-                    'user-guide/skills/bundled/creative/creative-baoyu-infographic',
                     'user-guide/skills/bundled/creative/creative-claude-design',
-                    'user-guide/skills/bundled/creative/creative-humanizer',
-                    'user-guide/skills/bundled/creative/creative-manim-video',
-                    'user-guide/skills/bundled/creative/creative-p5js',
-                    'user-guide/skills/bundled/creative/creative-popular-web-designs',
-                    'user-guide/skills/bundled/creative/creative-songwriting-and-ai-music',
                   ],
                 },
                 {
@@ -220,25 +201,6 @@ const sidebars: SidebarsConfig = {
                   collapsed: true,
                   items: [
                     'user-guide/skills/bundled/email/email-email-inbox-triage',
-                    'user-guide/skills/bundled/email/email-himalaya',
-                  ],
-                },
-                {
-                  type: 'category',
-                  label: 'media',
-                  key: 'skills-bundled-media',
-                  collapsed: true,
-                  items: [
-                    'user-guide/skills/bundled/media/media-youtube-content',
-                  ],
-                },
-                {
-                  type: 'category',
-                  label: 'note-taking',
-                  key: 'skills-bundled-note-taking',
-                  collapsed: true,
-                  items: [
-                    'user-guide/skills/bundled/note-taking/note-taking-obsidian',
                   ],
                 },
                 {
@@ -249,11 +211,9 @@ const sidebars: SidebarsConfig = {
                   items: [
                     'user-guide/skills/bundled/productivity/productivity-document-to-action-items',
                     'user-guide/skills/bundled/productivity/productivity-google-workspace',
-                    'user-guide/skills/bundled/productivity/productivity-maps',
                     'user-guide/skills/bundled/productivity/productivity-meeting-action-items',
                     'user-guide/skills/bundled/productivity/productivity-microsoft-office',
                     'user-guide/skills/bundled/productivity/productivity-pdf',
-                    'user-guide/skills/bundled/productivity/productivity-product-price-monitor',
                     'user-guide/skills/bundled/productivity/productivity-teams-meeting-pipeline',
                     'user-guide/skills/bundled/productivity/productivity-weekly-review-planning',
                   ],
@@ -264,18 +224,8 @@ const sidebars: SidebarsConfig = {
                   key: 'skills-bundled-research',
                   collapsed: true,
                   items: [
-                    'user-guide/skills/bundled/research/research-arxiv',
                     'user-guide/skills/bundled/research/research-competitor-news-monitor',
                     'user-guide/skills/bundled/research/research-grounded-citations',
-                  ],
-                },
-                {
-                  type: 'category',
-                  label: 'social-media',
-                  key: 'skills-bundled-social-media',
-                  collapsed: true,
-                  items: [
-                    'user-guide/skills/bundled/social-media/social-media-xurl',
                   ],
                 },
                 {
@@ -292,15 +242,6 @@ const sidebars: SidebarsConfig = {
                     'user-guide/skills/bundled/software-development/software-development-spike',
                     'user-guide/skills/bundled/software-development/software-development-systematic-debugging',
                     'user-guide/skills/bundled/software-development/software-development-test-driven-development',
-                  ],
-                },
-                {
-                  type: 'category',
-                  label: 'web',
-                  key: 'skills-bundled-web',
-                  collapsed: true,
-                  items: [
-                    'user-guide/skills/bundled/web/web-blocked-page-recovery',
                   ],
                 },
               ],

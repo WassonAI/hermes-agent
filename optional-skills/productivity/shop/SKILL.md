@@ -10,7 +10,7 @@ prerequisites:
 metadata:
   hermes:
     tags: [Shopping, E-commerce, Shop, Products, Orders, Returns, Checkout, Reorder]
-    related_skills: [maps]
+    related_skills: []
     homepage: https://shop.app
     upstream: https://shop.app/SKILL.md
 ---

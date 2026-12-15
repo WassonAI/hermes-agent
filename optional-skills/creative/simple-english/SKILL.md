@@ -10,7 +10,7 @@ metadata:
     tags: [writing, documentation, ste, asd-ste100, technical-writing, editing, anti-ai-slop]
     category: creative
     homepage: https://github.com/AminBlg/SimpleEnglish
-    related_skills: [humanizer]
+    related_skills: []
   standard: ASD-STE100 Issue 9 (2025-01-15)
 ---
 

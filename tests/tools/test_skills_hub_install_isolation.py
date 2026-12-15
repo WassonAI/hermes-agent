@@ -13,6 +13,15 @@ from tools.skills_hub_install import (
 from tools.skills_hub_models import SkillBundle
 
 
+@pytest.fixture(autouse=True)
+def _allow_hub_installs(monkeypatch):
+    """The Wasson build refuses hub installs unless ``skills.hub_install`` is true; these tests
+    exercise the install path itself, so they turn it on."""
+    import agent.skill_utils as skill_utils
+    real = skill_utils._skills_cfg_get
+    monkeypatch.setattr(skill_utils, "_skills_cfg_get", lambda key: True if key == "hub_install" else real(key))
+
+
 @pytest.fixture
 def hub_dirs(tmp_path, monkeypatch):
     skills_dir = tmp_path / "skills"

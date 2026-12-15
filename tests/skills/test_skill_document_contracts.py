@@ -17,7 +17,6 @@ ACTUAL = "optional-skills/devops/actual-setup"
 DARWINIAN = "optional-skills/research/darwinian-evolver"
 EMAIL = "skills/email/email-inbox-triage"
 MEETING = "skills/productivity/meeting-action-items"
-PRICE = "skills/productivity/product-price-monitor"
 WEEKLY = "skills/productivity/weekly-review-planning"
 SOCIAL = "optional-skills/creative/social-media-content-calendar"
 MCP = "optional-skills/mcp/mcp-oauth-remote-gateway"
@@ -30,7 +29,7 @@ def _document(skill):
 
 
 @pytest.mark.parametrize("skill,contributor", [
-    (GITHUB, "benbarclay"), (MEETING, "benbarclay"), (PRICE, "benbarclay"),
+    (GITHUB, "benbarclay"), (MEETING, "benbarclay"),
     (WEEKLY, "benbarclay"), (EMAIL, "benbarclay"), (SOCIAL, "benbarclay"),
     (ACTUAL, "shl0ms"), (DARWINIAN, "Bihruze"),
     (QUESTIONNAIRE, "mattpocock"), (MCP, None),
@@ -61,9 +60,6 @@ def test_required_references_are_present_and_routed(skill, references):
      ("claude", "slash command", "disable-model-invocation")),
     (ACTUAL, ("--provider actual",), ("hermes config set providers.actual.api ", "key_env")),
     (MEETING, ("never invent", "before creating anything", "`unresolved`"), (r"\bLinear\b",)),
-    (PRICE, ("Setup (foreground, once)", "Tick (each scheduled run)", "cronjob(action=",
-             "Do not schedule until one foreground fetch works",
-             "never overwrite the last good observation", "fingerprint"), ("flight-research",)),
     (EMAIL, ("read + draft", "does not imply permission", "Calibrate the user's voice",
              "sent replies", "fall back to matching the incoming thread's register",
              "generic-professional"), ()),
@@ -85,7 +81,7 @@ def test_document_obligations(skill, required, forbidden):
 
 @pytest.mark.parametrize("relative", [
     f"{GITHUB}/references/issue-to-pr.md",
-    *(f"{skill}/SKILL.md" for skill in (MEETING, PRICE, WEEKLY, EMAIL, SOCIAL)),
+    *(f"{skill}/SKILL.md" for skill in (MEETING, WEEKLY, EMAIL, SOCIAL)),
 ])
 def test_procedure_steps_have_completion_criteria(relative):
     body = (REPO / relative).read_text(encoding="utf-8")

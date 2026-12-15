@@ -14,6 +14,15 @@ UPSTREAM_STUB_MD = (
 )
 
 
+@pytest.fixture(autouse=True)
+def _allow_hub_installs(monkeypatch):
+    """The Wasson build refuses hub installs unless ``skills.hub_install`` is true; these tests
+    exercise the install path itself, so they turn it on."""
+    import agent.skill_utils as skill_utils
+    real = skill_utils._skills_cfg_get
+    monkeypatch.setattr(skill_utils, "_skills_cfg_get", lambda key: True if key == "hub_install" else real(key))
+
+
 def _upstream_bundle(monkeypatch, skill_md=SAFE_SKILL_MD):
     from tools.skills_hub_models import SkillBundle
     from tools.skills_hub_official import OptionalSkillSource

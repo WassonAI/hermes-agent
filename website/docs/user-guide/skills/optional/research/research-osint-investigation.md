@@ -21,7 +21,7 @@ Follow the money via public records and sanctions data.
 | License | MIT |
 | Platforms | linux, macos, windows |
 | Tags | `osint`, `investigation`, `public-records`, `sec`, `sanctions`, `corporate-registry`, `property`, `courts`, `due-diligence`, `journalism` |
-| Related skills | [`domain-intel`](../../optional/research/research-domain-intel.md), [`arxiv`](../../bundled/research/research-arxiv.md) |
+| Related skills | [`domain-intel`](../../optional/research/research-domain-intel.md) |
 
 ## Reference: full SKILL.md
 

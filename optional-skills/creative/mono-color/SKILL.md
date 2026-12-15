@@ -10,7 +10,7 @@ metadata:
   hermes:
     tags: [design, poster, print, duotone, risograph, editorial, image-generation]
     category: creative
-    related_skills: [baoyu-infographic, meme-generation, pixel-art]
+    related_skills: [meme-generation, pixel-art]
     upstream: https://github.com/yanliudesign/mono-color-skill
 ---
 

@@ -8,7 +8,7 @@ platforms: [linux, macos, windows]
 metadata:
   hermes:
     tags: [Weekly-Review, Planning, Tasks, Calendar, Productivity]
-    related_skills: [obsidian, google-workspace, email-inbox-triage]
+    related_skills: [google-workspace, email-inbox-triage]
 ---
 
 # Weekly Review and Planning
