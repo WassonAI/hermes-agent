@@ -10,7 +10,7 @@ prerequisites:
 metadata:
   hermes:
     tags: [creative, video, animation, html, gsap, motion-graphics]
-    related_skills: [manim-video, meme-generation]
+    related_skills: [meme-generation]
     category: creative
     requires_toolsets: [terminal]
 ---

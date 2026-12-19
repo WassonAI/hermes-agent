@@ -8,7 +8,7 @@ platforms: [linux, macos, windows]
 metadata:
   hermes:
     tags: [Reddit, Social Media, Research, Discussions, Community]
-    related_skills: [rss-feeds, grounded-citations, blocked-page-recovery, xurl]
+    related_skills: [rss-feeds, grounded-citations]
 ---
 
 # Reddit Reading Skill

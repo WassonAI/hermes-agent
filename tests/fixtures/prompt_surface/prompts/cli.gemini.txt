@@ -53,34 +53,19 @@ After difficult/iterative tasks, offer to save as a skill. If a skill you loaded
     - hermes-agent: Use, configure, theme, extend, and orchestrate Hermes Agent.
   creative:
     - architecture-diagram: Dark-themed SVG architecture/cloud/infra diagrams as HTML.
-    - ascii-video: ASCII video: convert video/audio to colored ASCII MP4/GIF.
-    - baoyu-infographic: Infographics: 21 layouts x 21 styles (信息图, 可视化).
     - claude-design: Design one-off HTML artifacts (landing, deck, prototype).
-    - humanizer: Humanize text: strip AI-isms and add real voice.
-    - manim-video: Manim CE animations: 3Blue1Brown math/algo videos.
-    - p5js: p5.js sketches: gen art, shaders, interactive, 3D.
-    - popular-web-designs: 54 real design systems (Stripe, Linear, Vercel) as HTML/CSS.
-    - songwriting-and-ai-music: Songwriting craft and Suno AI music prompts.
-  email:
-    - email-inbox-triage: Triage an inbox: prioritize threads, draft replies safely.
-    - himalaya: Himalaya CLI: IMAP/SMTP email from terminal.
-  - youtube-content: YouTube transcripts to summaries, threads, blogs.
-  - obsidian: Read, search, create, and edit notes in the Obsidian vault.
+  - email-inbox-triage: Triage an inbox: prioritize threads, draft replies safely.
   productivity:
     - document-to-action-items: Extract cited obligations, deadlines, tasks from documents.
     - google-workspace: Gmail, Calendar, Drive, Docs, Sheets via gws CLI or Python.
-    - maps: Geocode, POIs, routes, timezones via OpenStreetMap/OSRM.
     - meeting-action-items: Turn meeting notes into cited decisions, owners, tickets.
     - microsoft-office: Create, read, and edit Word, PowerPoint, and Excel files.
     - pdf: PDF files: create, read, merge, fill, OCR, edit text.
-    - product-price-monitor: Watch product, flight, or listing prices; alert on target.
     - teams-meeting-pipeline: Teams meeting summaries, job replay, Graph subscriptions.
     - weekly-review-planning: Weekly reset: commitments, stalled work, next-week plan.
   research:
-    - arxiv: Search arXiv papers by keyword, author, category, or ID.
     - competitor-news-monitor: Watch named companies for material news; cited digests.
     - grounded-citations: Ground answers and documents in cited, verifiable sources.
-  - xurl: X/Twitter via xurl CLI: raw post search, posting, DM, media.
   software-development:
     - codebase-inspection: Inspect codebases w/ pygount: LOC, languages, ratios.
     - dogfood: Exploratory QA of web apps: find bugs, evidence, reports.
@@ -90,7 +75,6 @@ After difficult/iterative tasks, offer to save as a skill. If a skill you loaded
     - spike: Throwaway experiments to validate an idea before build.
     - systematic-debugging: 4-phase root cause debugging: understand bugs before fixing.
     - test-driven-development: TDD: enforce RED-GREEN-REFACTOR, tests before code.
-  - blocked-page-recovery: Use when a fetch fails: 403/429, paywall, WAF, bot wall.
 </available_skills>
 
 Only proceed without loading a skill if genuinely none are relevant to the task.

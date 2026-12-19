@@ -9,7 +9,7 @@ metadata:
   hermes:
     tags: [web-design, cinematic, scroll-animation, design-system, anti-slop, frontend]
     category: creative
-    related_skills: [popular-web-designs, design-md, p5js]
+    related_skills: [design-md]
     upstream: https://github.com/agiwhitelist/auteur (pinned 9bca227d)
 ---
 

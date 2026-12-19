@@ -8,7 +8,7 @@ platforms: [linux, macos]
 metadata:
   hermes:
     tags: [music, audio, generation, ai, heartmula, heartcodec, lyrics, songs]
-    related_skills: [songwriting-and-ai-music]
+    related_skills: []
 ---
 
 # HeartMuLa - Open-Source Music Generation

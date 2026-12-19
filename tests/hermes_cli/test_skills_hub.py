@@ -8,6 +8,15 @@ from cli import ChatConsole
 from hermes_cli.skills_hub import do_check, do_install, do_list, do_update, handle_skills_slash
 
 
+@pytest.fixture(autouse=True)
+def _allow_hub_installs(monkeypatch):
+    """The Wasson build refuses hub installs unless ``skills.hub_install`` is true; these tests
+    exercise the install path itself, so they turn it on."""
+    import agent.skill_utils as skill_utils
+    real = skill_utils._skills_cfg_get
+    monkeypatch.setattr(skill_utils, "_skills_cfg_get", lambda key: True if key == "hub_install" else real(key))
+
+
 class _DummyLockFile:
     def __init__(self, installed):
         self._installed = installed
@@ -761,22 +770,22 @@ def test_built_in_restore_survives_leftovers_and_records_every_outcome_as_bundle
     rows = []
     monkeypatch.setattr("hermes_cli.observability.shared_metrics_events.record_extension_install",
                         lambda **row: rows.append((row["source"], row["outcome"])))
-    src = dict(skills_sync._discover_bundled_skills(skills_sync._get_bundled_dir()))["obsidian"]
-    dest = skill_usage._skills_dir() / src.parent.name / "obsidian"
+    src = dict(skills_sync._discover_bundled_skills(skills_sync._get_bundled_dir()))["weekly-review-planning"]
+    dest = skill_usage._skills_dir() / src.parent.name / "weekly-review-planning"
     console, _sink = _sink_console()
 
     (dest / "wiki").mkdir(parents=True)  # stranded: user data kept, SKILL.md gone
     (dest / "wiki" / "index.md").write_text("mine\n")
-    assert cli_hub.do_install("obsidian", console=console, skip_confirm=True) is True
+    assert cli_hub.do_install("weekly-review-planning", console=console, skip_confirm=True) is True
     assert (dest / "SKILL.md").is_file() and (dest / "wiki" / "index.md").read_text() == "mine\n"
 
     real = tmp_path / "real-category"
     dest.parent.rename(real)
     dest.parent.symlink_to(real, target_is_directory=True)
-    assert cli_hub.do_install("obsidian", console=console, skip_confirm=True) is None  # present, no-op
+    assert cli_hub.do_install("weekly-review-planning", console=console, skip_confirm=True) is None  # present, no-op
 
-    (real / "obsidian" / "SKILL.md").unlink()  # missing behind the symlink: refused, and still bundled
-    assert cli_hub.do_install("obsidian", console=console, skip_confirm=True) is False
+    (real / "weekly-review-planning" / "SKILL.md").unlink()  # missing behind the symlink: refused, and still bundled
+    assert cli_hub.do_install("weekly-review-planning", console=console, skip_confirm=True) is False
     assert rows == [("bundled", "success"), ("bundled", "failed")]
 
 
@@ -787,21 +796,21 @@ def test_built_in_restore_into_a_leftover_dir_never_writes_through_links_or_over
     from tools import skill_usage, skills_sync
     from tools.skills_sync_bundled_ops import ensure_bundled_skill
 
-    src = dict(skills_sync._discover_bundled_skills(skills_sync._get_bundled_dir()))["arxiv"]
-    dest = skill_usage._skills_dir() / src.parent.name / "arxiv"
+    src = dict(skills_sync._discover_bundled_skills(skills_sync._get_bundled_dir()))["grounded-citations"]
+    dest = skill_usage._skills_dir() / src.parent.name / "grounded-citations"
     victim = tmp_path / "victim.txt"
     victim.write_text("USER SECRET\n")
     (dest / "scripts").mkdir(parents=True)
-    (dest / "scripts" / "search_arxiv.py").symlink_to(victim)
-    assert ensure_bundled_skill("arxiv")["action"] == "not_restored"
+    (dest / "scripts" / "sources.py").symlink_to(victim)
+    assert ensure_bundled_skill("grounded-citations")["action"] == "not_restored"
     assert victim.read_text() == "USER SECRET\n" and not (dest / "SKILL.md").exists()
 
-    (dest / "scripts" / "search_arxiv.py").unlink()
-    (dest / "scripts" / "search_arxiv.py").write_text("# my local edits\n")
-    assert ensure_bundled_skill("arxiv")["action"] == "restored"
-    assert (dest / "scripts" / "search_arxiv.py").read_text() == "# my local edits\n"
+    (dest / "scripts" / "sources.py").unlink()
+    (dest / "scripts" / "sources.py").write_text("# my local edits\n")
+    assert ensure_bundled_skill("grounded-citations")["action"] == "restored"
+    assert (dest / "scripts" / "sources.py").read_text() == "# my local edits\n"
     assert (dest / "SKILL.md").read_bytes() == (src / "SKILL.md").read_bytes()
 
     (dest / "SKILL.md").write_text("---\nname: my-own-thing\ndescription: x\n---\nmine\n")
-    assert ensure_bundled_skill("arxiv")["action"] == "not_restored"
+    assert ensure_bundled_skill("grounded-citations")["action"] == "not_restored"
     assert "my-own-thing" in (dest / "SKILL.md").read_text()

@@ -26,6 +26,16 @@ from tools.skills_hub_sources import LobeHubSource, UrlSource
 # skills_hub_models._parse_frontmatter
 # ---------------------------------------------------------------------------
 
+
+@pytest.fixture(autouse=True)
+def _allow_hub_installs(monkeypatch):
+    """The Wasson build refuses hub installs unless ``skills.hub_install`` is true; these tests
+    exercise the install path itself, so they turn it on."""
+    import agent.skill_utils as skill_utils
+    real = skill_utils._skills_cfg_get
+    monkeypatch.setattr(skill_utils, "_skills_cfg_get", lambda key: True if key == "hub_install" else real(key))
+
+
 class TestParseFrontmatter:
     def test_valid_frontmatter_including_nested_yaml(self):
         content = "---\nname: test-skill\ndescription: A test.\n---\n\n# Body\n"
